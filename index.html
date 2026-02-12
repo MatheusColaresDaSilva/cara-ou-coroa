@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cara ou Coroa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      color: white;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 16px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .cara {
+      background: #4CAF50;
+      color: white;
+    }
+
+    .coroa {
+      background: #f44336;
+      color: white;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    #resultado {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>🪙 Cara ou Coroa</h1>
+
+    <button class="cara" onclick="jogar('cara')">Cara</button>
+    <button class="coroa" onclick="jogar('coroa')">Coroa</button>
+
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    function jogar(escolha) {
+      const resultado = Math.random() < 0.5 ? "cara" : "coroa";
+      const resultadoDiv = document.getElementById("resultado");
+
+      if (escolha === resultado) {
+        resultadoDiv.innerHTML = `Deu <b>${resultado}</b> 🎉 Você ganhou!`;
+      } else {
+        resultadoDiv.innerHTML = `Deu <b>${resultado}</b> 😢 Você perdeu!`;
+      }
+    }
+  </script>
+
+</body>
+</html>
